@@ -42,17 +42,20 @@ public class TokenProvider {
     public TokenProvider(JHipsterProperties jHipsterProperties, SecurityMetersService securityMetersService) {
         byte[] keyBytes;
         String secret = jHipsterProperties.getSecurity().getAuthentication().getJwt().getBase64Secret();
-        if (!ObjectUtils.isEmpty(secret)) {
-            log.debug("Using a Base64-encoded JWT secret key");
-            keyBytes = Decoders.BASE64.decode(secret);
-        } else {
-            log.warn(
-                "Warning: the JWT key used is not Base64-encoded. " +
-                "We recommend using the `jhipster.security.authentication.jwt.base64-secret` key for optimum security."
+        // if (!ObjectUtils.isEmpty(secret)) {
+        //log.debug("Using a Base64-encoded JWT secret key");
+        //} //else {
+        //log.warn(
+        //  "Warning: the JWT key used is not Base64-encoded. " +
+        // "We recommend using the `jhipster.security.authentication.jwt.base64-secret` key for optimum security."
+        //  );
+        //  secret = jHipsterProperties.getSecurity().getAuthentication().getJwt().getSecret();
+        // keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        // }
+        keyBytes =
+            Decoders.BASE64.decode(
+                "YzZlMjY1MDA0ZTEwNzE3NWU0ZWVjY2E4ODQyMTdkZGYzNjZkMmY2ZDVlMDVlYjE5ZTY5OTcxZDljYTI2ZTkyMDFmYzc0ZWI5ZjZkMDEzNGRlOGI4ZGU5YWEwYTZiYTViMTNkZjA5Zjg5ZWE4MDUyYzVmZDljNmQ5YThhOWE3Mzk="
             );
-            secret = jHipsterProperties.getSecurity().getAuthentication().getJwt().getSecret();
-            keyBytes = secret.getBytes(StandardCharsets.UTF_8);
-        }
         key = Keys.hmacShaKeyFor(keyBytes);
         jwtParser = Jwts.parserBuilder().setSigningKey(key).build();
         this.tokenValidityInMilliseconds = 1000 * jHipsterProperties.getSecurity().getAuthentication().getJwt().getTokenValidityInSeconds();
